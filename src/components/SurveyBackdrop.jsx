@@ -6,14 +6,15 @@ const FRAME = 1000 / 24; // the ground changes slowly; 24fps reads smooth for it
 // Hero background: the Ground Survey contour drawing (src/lib/groundSurvey.js), edge to edge, with the
 // terrain slowly reshaping itself. It runs only while the hero is on screen and the tab is visible;
 // with reduced motion it draws one still frame.
-export default function SurveyBackdrop({ seed = 265346 }) {
+// `still` draws one frame and never animates (for tall sections); other props pass to createSurvey.
+export default function SurveyBackdrop({ seed = 265346, still: frozen = false, fadeBottom }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
-    const render = createSurvey({ seed, step: 10 });
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const render = createSurvey({ seed, step: 10, ...(fadeBottom != null && { fadeBottom }) });
+    const still = frozen || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0;
     let h = 0;
     let time = 0; // seconds of animation actually shown, so pausing never makes the ground jump
@@ -72,7 +73,7 @@ export default function SurveyBackdrop({ seed = 265346 }) {
       sizes.disconnect();
       onScreen.disconnect();
     };
-  }, [seed]);
+  }, [seed, frozen, fadeBottom]);
 
   return (
     <canvas

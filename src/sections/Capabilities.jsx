@@ -28,10 +28,13 @@ export default function Capabilities() {
   return (
     <section id="capabilities" className="section">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading label="Capabilities" title="Software first, built to scale">
-          Websites, landing pages and full-stack applications, engineered as one system from the database to the last
-          interaction.
-        </SectionHeading>
+        {/* data-reform: this heading reassembles out of the melted statement above (lib/motion.js). */}
+        <div data-reform>
+          <SectionHeading label="Capabilities" title="Software first, built to scale">
+            Websites, landing pages and full-stack applications, engineered as one system from the database to the
+            last interaction.
+          </SectionHeading>
+        </div>
 
         <div className="reveal ruled mt-16 md:mt-20 md:grid-cols-2">
           {CAPABILITIES.map((c) => (

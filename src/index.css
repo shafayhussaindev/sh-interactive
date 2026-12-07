@@ -91,6 +91,50 @@
   }
 }
 
+/* Specular buttons: the pointer position, eased, so the highlight glides after the cursor. */
+@property --mx {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --my {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --spec {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Tilt cards: pointer position (-1..1), hover lift and flip, all eased by the browser. */
+@property --tx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ty {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lift {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --flip {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer components {
   /* Type scale. One display size for the home hero, one title size for page h1s, one for section h2s.
      Medium weight, tight tracking and near-solid leading; the size carries the authority, not the weight. */
@@ -150,6 +194,121 @@
 
   .card:hover {
     border-color: var(--border-strong);
+  }
+
+  /* Tilted glass card (components/ServiceCard.jsx). The body turns toward the cursor, its content floats
+     on layers above a frosted pane, glare follows the pointer and the shadow falls away from it. */
+  .tilt {
+    perspective: 1100px;
+    transition:
+      --tx 500ms var(--ease),
+      --ty 500ms var(--ease),
+      --lift 400ms var(--ease),
+      --flip 800ms var(--ease);
+  }
+
+  .tilt:hover {
+    --lift: 1;
+  }
+
+  .tilt[data-flipped='true'] {
+    --flip: 1;
+  }
+
+  .tilt-body {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--ty) * -7deg)) rotateY(calc(var(--tx) * 9deg + var(--flip) * 180deg));
+  }
+
+  .tilt-face {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    transform-style: preserve-3d;
+  }
+
+  .tilt-face,
+  .tilt-face > * {
+    backface-visibility: hidden;
+  }
+
+  .tilt-back {
+    transform: rotateY(180deg);
+  }
+
+  .tilt-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 0 0 1px rgba(10, 10, 11, 0.06),
+      calc(var(--tx) * -12px) calc(12px + var(--ty) * -12px + var(--lift) * 12px) calc(28px + var(--lift) * 24px) -12px
+        rgba(10, 10, 11, calc(0.12 + var(--lift) * 0.1));
+  }
+
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at calc(50% + var(--tx) * 50%) calc(50% + var(--ty) * 50%),
+      rgba(255, 255, 255, calc(var(--lift) * 0.7)),
+      transparent 60%
+    );
+    transform: translateZ(1px);
+  }
+
+  /* Content floats off the glass while the card is lifted; the preview rides highest. */
+  .tilt-layer-1,
+  .tilt-layer-2 {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .tilt-layer-1 {
+    transform: translateZ(calc(var(--lift) * 18px));
+  }
+
+  .tilt-layer-2 {
+    transform: translateZ(calc(var(--lift) * 30px));
+  }
+
+  .tilt-layer-1 a {
+    pointer-events: auto;
+  }
+
+  /* Sits beside the "View service" line, clear of the preview. */
+  .tilt-flip {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(10, 10, 11, 0.1);
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    color: var(--text-secondary);
+    transform: translateZ(calc(var(--lift) * 36px));
+    transition:
+      color 150ms var(--ease),
+      border-color 150ms var(--ease);
+  }
+
+  .tilt-flip:hover {
+    color: var(--text-primary);
+    border-color: rgba(10, 10, 11, 0.25);
   }
 
   /* Ruled grid: cells share 1px hairlines (the container colour shows through a 1px gap), the way a
@@ -264,6 +423,9 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    justify-content: center;
+    /* One size for every call to action, so paired buttons match whatever their labels. */
+    min-width: 15rem; /* fits the longest label, "Explore the creative lab" */
     height: 44px;
     padding: 0 20px;
     border-radius: var(--radius);
@@ -271,11 +433,58 @@
     font-weight: 500;
     letter-spacing: -0.005em;
     white-space: nowrap;
+    position: relative;
+    isolation: isolate;
+    /* Glass tint per variant: the colour the edge catches and the sheen under the cursor. */
+    --spec-edge: 255, 255, 255;
+    --spec-edge-alpha: 0.75;
+    --spec-fill-alpha: 0.16;
     transition:
       background-color 150ms var(--ease),
       border-color 150ms var(--ease),
       color 150ms var(--ease),
-      transform 120ms var(--ease);
+      transform 120ms var(--ease),
+      --mx 450ms var(--ease),
+      --my 450ms var(--ease),
+      --spec 300ms var(--ease);
+  }
+
+  .btn:hover:not(:disabled) {
+    --spec: 1;
+  }
+
+  /* Sheen: a soft pool of light on the glass, under the label. */
+  .btn::before,
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn::before {
+    background: radial-gradient(
+      140px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--spec-fill-alpha) * var(--spec))),
+      transparent 70%
+    );
+  }
+
+  /* Edge: a 1px ring that always holds light along the top and flares where the cursor is. */
+  .btn::after {
+    padding: 1px;
+    background:
+      radial-gradient(
+        90px circle at var(--mx) var(--my),
+        rgba(var(--spec-edge), calc(var(--spec-edge-alpha) * var(--spec))),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgba(var(--spec-edge), calc(var(--spec-edge-alpha) * 0.45)), transparent 55%);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
 
   /* Arrow icons inside buttons nudge toward where the button goes; the button itself stays put. */
@@ -295,20 +504,16 @@
     transform: none;
   }
 
-  .btn-sm {
-    height: 36px;
-    padding: 0 14px;
-    font-size: 14px;
-  }
-
   /* Primary actions are ink, not accent: on a page of hairlines, solid black is the strongest signal. */
   .btn-primary {
-    background-color: var(--text-primary);
+    background-color: rgba(10, 10, 11, 0.9);
     color: #ffffff;
+    backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.12), 0 6px 16px -8px rgba(10, 10, 11, 0.35);
   }
 
   .btn-primary:hover {
-    background-color: #2a2b30;
+    background-color: rgba(42, 43, 48, 0.92);
   }
 
   .btn-sent {
@@ -316,15 +521,21 @@
     color: #ffffff;
   }
 
+  /* Light glass: frosted over whatever sits behind it; on a pale surface the edge catches ink, not white. */
   .btn-secondary {
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-canvas);
+    --spec-edge: 10, 10, 11;
+    --spec-edge-alpha: 0.55;
+    --spec-fill-alpha: 0.9;
+    border: 1px solid rgba(10, 10, 11, 0.12);
+    background-color: rgba(250, 250, 249, 0.6);
     color: var(--text-primary);
+    backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(10, 10, 11, 0.05);
   }
 
   .btn-secondary:hover {
-    border-color: var(--text-primary);
-    background-color: var(--bg-surface);
+    border-color: rgba(10, 10, 11, 0.22);
+    background-color: rgba(255, 255, 255, 0.75);
   }
 
   /* Text links: an underline draws in from the left on hover and retracts to the right on leave. */
@@ -669,6 +880,7 @@
   .toast,
   .sheet,
   .card,
+  .tilt,
   .ruled > *,
   .key,
   .btn,

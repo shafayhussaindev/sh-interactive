@@ -51,7 +51,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <a href="/contact" className="btn btn-sm btn-primary hidden sm:inline-flex">
+          <a href="/contact" className="btn btn-primary hidden sm:inline-flex">
             Start a project
           </a>
           <button

@@ -52,13 +52,13 @@ export default function Projects() {
                       ))}
                     </dl>
                     <div className="relative z-10 mt-auto flex flex-wrap items-center gap-3 pt-6">
-                      <button type="button" onClick={() => setActive(p)} className="btn btn-sm btn-primary">
+                      <button type="button" onClick={() => setActive(p)} className="btn btn-primary">
                         Read case study
-                        <MaterialIcon name="arrow_forward" size={16} />
+                        <MaterialIcon name="arrow_forward" size={18} />
                       </button>
-                      <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-secondary">
+                      <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-secondary">
                         Visit live site
-                        <MaterialIcon name="arrow_outward" size={16} />
+                        <MaterialIcon name="arrow_outward" size={18} />
                       </a>
                     </div>
                   </div>

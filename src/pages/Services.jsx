@@ -1,17 +1,19 @@
-import MaterialIcon from '../components/MaterialIcon';
 import SmoothScrollProvider from '../components/SmoothScrollProvider';
 import Nav from '../components/Nav';
 import SectionHeading from '../components/SectionHeading';
-import ServicePreview from '../components/ServicePreview';
+import ServiceCard from '../components/ServiceCard';
+import SurveyBackdrop from '../components/SurveyBackdrop';
 import Footer from '../components/Footer';
-import { GROUPS, SERVICES, servicePath } from '../data/services';
+import { GROUPS, SERVICES } from '../data/services';
 
 export default function Services() {
   return (
     <SmoothScrollProvider>
       <Nav />
       <main>
-        <section id="top" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
+        <section id="top" data-enter className="relative isolate overflow-hidden px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
+          {/* Contours behind the cards give the glass something to frost. Drawn once, not animated. */}
+          <SurveyBackdrop seed={265346} still fadeBottom={0.9} />
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               as="h1"
@@ -29,22 +31,9 @@ export default function Services() {
                 <h2 className="label">{group}</h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {SERVICES.filter((s) => s.group === group).map((s) => (
-                    <a
-                      key={s.id}
-                      href={servicePath(s.id)}
-                      className="reveal card group flex flex-col p-2 transition-colors"
-                    >
-                      <ServicePreview service={s} />
-                      <div className="flex flex-1 flex-col p-4">
-                        <p className="eyebrow">{s.tag}</p>
-                        <h3 className="mt-3 text-lg font-semibold leading-snug">{s.title}</h3>
-                        <p className="mt-2 text-sm text-soft">{s.short}</p>
-                        <span className="mt-auto flex items-center gap-2 pt-6 text-sm text-soft transition-colors group-hover:text-ink">
-                          View service
-                          <MaterialIcon name="arrow_forward" size={16} />
-                        </span>
-                      </div>
-                    </a>
+                    <div key={s.id} className="reveal">
+                      <ServiceCard service={s} preview />
+                    </div>
                   ))}
                 </div>
               </div>

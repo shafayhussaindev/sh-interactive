@@ -4,7 +4,8 @@ import Nav from '../components/Nav';
 import SectionHeading from '../components/SectionHeading';
 import ServicePreview from '../components/ServicePreview';
 import Footer from '../components/Footer';
-import { SERVICES, servicePath } from '../data/services';
+import { SERVICES } from '../data/services';
+import ServiceCard from '../components/ServiceCard';
 
 export default function ServicePage({ service }) {
   const others = SERVICES.filter((s) => s.id !== service.id && s.group === service.group).slice(0, 3);
@@ -137,18 +138,7 @@ export default function ServicePage({ service }) {
             <ul className="mt-16 grid gap-4 md:grid-cols-3">
               {others.map((s, i) => (
                 <li key={s.id} className="reveal">
-                  <a
-                    href={servicePath(s.id)}
-                    className="card group flex h-full flex-col p-6 transition-colors"
-                  >
-                    <p className="eyebrow">{s.tag}</p>
-                    <h3 className="mt-3 font-semibold">{s.title}</h3>
-                    <p className="mt-2 text-sm text-soft">{s.short}</p>
-                    <span className="mt-auto flex items-center gap-2 pt-6 text-sm text-soft transition-colors group-hover:text-ink">
-                      View service
-                      <MaterialIcon name="arrow_forward" size={16} />
-                    </span>
-                  </a>
+                  <ServiceCard service={s} />
                 </li>
               ))}
             </ul>
