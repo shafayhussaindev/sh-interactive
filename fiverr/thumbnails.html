@@ -1,0 +1,260 @@
+<!doctype html>
+<!-- Fiverr gig gallery slides, 1280x769. Open with ?s=g1-1 for one slide, or with no query for all.
+     Rendered to PNG by fiverr/render.sh. Tokens copied from src/index.css. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fiverr thumbnails</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" />
+<style>
+  :root {
+    --bg: #fbfbfc; --surface: #fff; --subtle: #f4f5f7; --ink: #0b0d12; --soft: #4b5160; --muted: #80869a;
+    --accent: #3d5afe; --tint: #eef1ff; --line: #e7e8ec; --strong: #d3d5db; --ok: #16a34a; --bad: #dc2626;
+    --panel: #0d1117; --panel2: #161b22; --pline: rgba(240,246,252,.1); --ptext: #e6edf3; --pmuted: #8b949e;
+    --k: #ff7b72; --f: #d2a8ff; --s: #a5d6ff; --n: #79c0ff; --c: #3fb950;
+    --float: 0 1px 2px rgba(16,24,40,.06), 0 24px 48px -12px rgba(16,24,40,.22);
+    --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%230b0d12' stroke-opacity='.06'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #e9eaee; font-family: Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body.one { background: var(--bg); }
+  .sheet { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+  .sheet .slide { zoom: .4; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+  .slide { position: relative; width: 1280px; height: 769px; overflow: hidden; background: var(--bg) var(--grid); background-position: center top; }
+  .eyebrow { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 14px; }
+  .eyebrow img { height: 26px; }
+  .eyebrow span { font: 500 18px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .led { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(22,163,74,.15); }
+  .copy { position: absolute; left: 72px; bottom: 84px; width: 520px; }
+  h1 { font-size: 88px; font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chip { font: 500 19px/1 'Geist Mono', monospace; color: var(--soft); background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; }
+
+  /* Building blocks */
+  .card { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--float); overflow: hidden; }
+  .browser .bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--subtle); }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--strong); }
+  .browser .bar b { margin-left: 14px; height: 18px; width: 38%; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+  .shot { display: block; width: 100%; }
+  .crop { overflow: hidden; position: relative; }
+  .crop img { position: absolute; display: block; }
+  .phone { position: absolute; border-radius: 34px; background: var(--ink); padding: 10px; box-shadow: var(--float); }
+  .phone .screen { border-radius: 26px; overflow: hidden; position: relative; width: 100%; height: 100%; background: var(--surface); }
+  .panel { position: absolute; background: var(--panel); border: 1px solid var(--pline); border-radius: 14px; color: var(--ptext); font: 400 18px/1.65 'Geist Mono', monospace; box-shadow: var(--float); overflow: hidden; }
+  .panel .tab { display: flex; gap: 8px; align-items: center; padding: 12px 18px; background: var(--panel2); border-bottom: 1px solid var(--pline); color: var(--pmuted); font-size: 15px; }
+  .panel pre { padding: 20px 22px; font: inherit; white-space: pre; }
+  .k { color: var(--k); } .f { color: var(--f); } .s { color: var(--s); } .n { color: var(--n); } .c { color: var(--c); } .m { color: var(--pmuted); }
+  .btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 500; background: var(--accent); color: #fff; }
+  .btn.alt { background: var(--surface); color: var(--ink); border: 1px solid var(--strong); }
+  .label { font: 400 13px/1.3 'Geist Mono', monospace; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; }
+  .pill.ok { background: #e8f6ee; color: var(--ok); } .pill.wait { background: #fef3c7; color: #b45309; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = '../public/projects/';
+// Screenshots are 1440 wide. crop(src, x, y, w, h, scale) shows that region of the original at the given scale.
+const crop = (src, x, y, w, h, s, extra = '') =>
+  `<div class="crop" style="width:${w * s}px;height:${h * s}px;${extra}"><img src="${P + src}" style="width:${1440 * s}px;left:${-x * s}px;top:${-y * s}px"></div>`;
+const browser = (style, inner) => `<div class="card browser" style="${style}"><div class="bar"><i></i><i></i><i></i><b></b></div>${inner}</div>`;
+const phone = (style, inner) => `<div class="phone" style="${style}"><div class="screen">${inner}</div></div>`;
+// DEFY screenshot: the nav and eyebrow carry third-party branding, so every crop starts below y=112.
+const SHOE = (s, extra) => crop('defy-sneaker-concept.webp', 740, 200, 420, 330, s, extra);
+
+const vitals = (title) => `
+  <div style="padding:26px 28px">
+    <div class="row"><b style="font-size:20px">${title}</b><span class="label">Mobile</span></div>
+    ${[['LCP', 'Largest content paint', '≤ 2.5 s'], ['INP', 'Interaction delay', '≤ 200 ms'], ['CLS', 'Layout shift', '≤ 0.1']]
+      .map(([k, l, v]) => `<div class="row" style="padding:18px 0;border-top:1px solid var(--line);margin-top:18px">
+        <div><div class="mono" style="font-size:20px;font-weight:500">${k}</div><div class="label" style="font-size:14px">${l}</div></div>
+        <div style="display:flex;gap:14px;align-items:center"><span class="mono" style="font-size:18px">${v}</span><span class="pill ok"><span class="led" style="width:7px;height:7px"></span>Good</span></div></div>`).join('')}
+  </div>`;
+
+const bookingPhone = (biz, service, slots, pick) => `
+  <div style="padding:22px 16px">
+    <div class="label">${service}</div>
+    <div style="font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:4px">${biz}</div>
+    <div style="display:flex;gap:6px;margin-top:16px">${['Mon 12', 'Tue 13', 'Wed 14'].map((d, i) =>
+      `<div style="flex:1;text-align:center;border-radius:8px;padding:7px 0;font-size:12px;border:1px solid ${i == 1 ? 'var(--accent)' : 'var(--line)'};background:${i == 1 ? 'var(--tint)' : '#fff'};color:${i == 1 ? 'var(--accent)' : 'var(--soft)'}">${d}</div>`).join('')}</div>
+    <div class="label" style="margin-top:18px">Available times</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">${slots.map((t) =>
+      `<div class="mono" style="text-align:center;border-radius:8px;padding:8px 0;font-size:13px;border:1px solid ${t == pick ? 'var(--accent)' : 'var(--line)'};background:${t == pick ? 'var(--accent)' : '#fff'};color:${t == pick ? '#fff' : 'var(--ink)'}">${t}</div>`).join('')}</div>
+    <div class="btn" style="width:100%;justify-content:center;margin-top:20px;height:40px">Confirm booking</div>
+  </div>`;
+
+const SLIDES = {
+  // ── Gig 1: Custom website ──
+  'g1-1': {
+    h: 'Custom websites, <em>hand-coded</em>', chips: ['React', 'Tailwind CSS', 'GSAP'],
+    v: browser('left:650px;top:150px;width:760px;height:520px', `
+      <div style="height:100%;background:var(--bg) var(--grid);padding:44px 40px">
+        <span class="pill" style="border:1px solid var(--line);background:#fff;color:var(--soft);font-size:13px;padding:5px 11px"><span class="led" style="width:6px;height:6px"></span>Available for new projects · Remote</span>
+        <div style="font-size:44px;font-weight:600;line-height:1.04;letter-spacing:-.045em;margin-top:22px;width:560px">I design and build websites and web apps for businesses</div>
+        <div style="display:flex;gap:10px;margin-top:26px"><span class="btn">Start a project ↗</span><span class="btn alt">See selected work</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;width:640px">
+          ${[['Booked this week', '86'], ['Pending', '7'], ['Utilisation', '82%'], ['No-shows', '3']].map(([l, v]) =>
+            `<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px"><div class="label">${l}</div><div style="font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:4px">${v}</div></div>`).join('')}
+        </div>
+      </div>`),
+  },
+  'g1-2': {
+    h: 'Built from <em>scratch</em>', chips: ['Multi-page', 'SEO-ready', 'Mobile-first'],
+    v: browser('left:600px;top:96px;width:640px', crop('consumer-goods-intelligence.webp', 0, 0, 1440, 688, 640 / 1440))
+      + browser('left:740px;top:400px;width:600px', crop('boutique-destockage.webp', 0, 0, 1440, 688, 600 / 1440)),
+  },
+  'g1-3': {
+    h: 'Live staging, <em>every step</em>', chips: ['Weekly demos', 'Clean handover'],
+    v: `<div class="card" style="left:660px;top:120px;width:560px;padding:12px 30px">
+      ${[['Discovery & Architecture', 'Architecture doc · Schema · Roadmap', 'done'],
+         ['UI/UX & Motion Prototyping', 'Design system · Motion specs', 'done'],
+         ['Full-Stack Development', 'Staging builds · Weekly demos', 'active'],
+         ['Performance & Deployment', 'Production deploy · Docs · Handover', 'queued']]
+        .map(([t, o, st], i) => `<div style="padding:22px 0;${i ? 'border-top:1px solid var(--line)' : ''}">
+          <div style="height:3px;border-radius:3px;background:var(--line);margin-bottom:16px;overflow:hidden"><div style="height:100%;background:var(--accent);width:${st == 'done' ? 100 : st == 'active' ? 55 : 0}%"></div></div>
+          <div class="row"><span class="label" style="font-size:15px">0${i + 1}</span>
+            <span class="label" style="font-size:15px;color:${st == 'done' ? 'var(--ok)' : st == 'active' ? 'var(--accent)' : 'var(--muted)'}">${st == 'done' ? '✓ Done' : st == 'active' ? '● In progress' : 'Queued'}</span></div>
+          <div style="font-size:23px;font-weight:600;letter-spacing:-.02em;margin-top:8px">${t}</div>
+          <div class="label" style="font-size:15px;margin-top:6px">${o}</div></div>`).join('')}
+    </div>`,
+  },
+
+  // ── Gig 2: Landing page ──
+  'g2-1': {
+    h: 'Landing pages that <em>convert</em>', chips: ['GSAP', 'Three.js', 'Pixel tracking'],
+    v: browser('left:600px;top:150px;width:780px', crop('defy-sneaker-concept.webp', 0, 112, 1440, 560, 780 / 1440)),
+  },
+  'g2-2': {
+    h: 'Motion, <em>engineered</em>', chips: ['GSAP', 'ScrollTrigger', 'Lenis'],
+    v: `<div class="panel" style="left:620px;top:120px;width:560px;height:440px">
+      <div class="tab"><span class="c">●</span> hero.js</div>
+<pre><span class="f">gsap</span>.<span class="f">timeline</span>({
+  <span class="n">scrollTrigger</span>: {
+    <span class="n">trigger</span>: <span class="s">'.hero'</span>,
+    <span class="n">start</span>: <span class="s">'top top'</span>,
+    <span class="n">scrub</span>: <span class="k">true</span>,
+  },
+})
+  .<span class="f">to</span>(<span class="s">'.shoe'</span>, { <span class="n">rotateY</span>: <span class="n">180</span> })
+  .<span class="f">from</span>(<span class="s">'.chapter'</span>, {
+    <span class="n">y</span>: <span class="n">40</span>, <span class="n">opacity</span>: <span class="n">0</span>,
+  });</pre></div>`
+      + phone('left:1010px;top:250px;width:240px;height:480px', crop('defy-sneaker-concept.webp', 790, 115, 254, 520, 0.88)),
+  },
+  'g2-3': {
+    h: 'Fast on <em>mobile</em>', chips: ['Core Web Vitals', 'Mobile-first'],
+    v: phone('left:610px;top:120px;width:270px;height:560px', crop('consumer-goods-intelligence.webp', 120, 0, 340, 688, 0.83, 'height:100%'))
+      + `<div class="card" style="left:840px;top:330px;width:410px">${vitals('Core Web Vitals')}</div>`,
+  },
+
+  // ── Gig 3: Booking website ──
+  'g3-1': {
+    h: 'Bookings, <em>not DMs</em>', chips: ['Clinics', 'Salons', 'Gyms'],
+    v: `<div class="card" style="left:610px;top:130px;width:630px">
+      <div class="row" style="padding:20px 26px;border-bottom:1px solid var(--line)"><b style="font-size:20px;letter-spacing:-.02em">Northside Clinic</b><span class="btn">+ New booking</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 26px">
+        ${[['Booked this week', '86'], ['Pending', '7'], ['Utilisation', '82%']].map(([l, v]) =>
+          `<div style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:14px"><div class="label">${l}</div><div style="font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:4px">${v}</div></div>`).join('')}
+      </div>
+      ${[['09:00', 'Ayesha Khan', 'Consultation', 1], ['09:30', 'Daniel Brooks', 'Follow-up', 1], ['10:15', 'Mariam Ali', 'Consultation', 0], ['11:00', 'Tom Fletcher', 'Treatment', 1], ['11:45', 'Sara Malik', 'Follow-up', 1]]
+        .map(([t, n, s, ok]) => `<div class="row" style="padding:14px 26px;border-top:1px solid var(--line);font-size:16px">
+          <span class="mono" style="color:var(--muted);width:70px">${t}</span><span style="flex:1;font-weight:500">${n}</span><span style="width:120px;color:var(--soft)">${s}</span>
+          <span class="pill ${ok ? 'ok' : 'wait'}">${ok ? 'Confirmed' : 'Pending'}</span></div>`).join('')}
+    </div>`,
+  },
+  'g3-2': {
+    h: 'Clinics · Salons · <em>Gyms</em>', chips: ['Online booking', 'WhatsApp'],
+    v: phone('left:640px;top:150px;width:200px;height:440px', bookingPhone('Northside Clinic', 'Consultation', ['09:00', '09:30', '10:15', '11:00', '11:45', '12:30'], '10:15'))
+      + phone('left:855px;top:110px;width:200px;height:440px', bookingPhone('Lumen Hair Studio', 'Cut & style', ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00'], '14:00'))
+      + phone('left:1070px;top:150px;width:200px;height:440px', bookingPhone('Ironhouse Gym', 'Personal training', ['06:00', '07:00', '08:00', '17:00', '18:00', '19:00'], '18:00')),
+  },
+  'g3-3': {
+    h: 'Your own <em>booking system</em>', chips: ['Admin dashboard', 'Staff logins'],
+    v: `<div class="card" style="left:610px;top:120px;width:630px">
+      <div class="row" style="padding:18px 24px;border-bottom:1px solid var(--line)"><b style="font-size:19px">Tue 13 · Appointments</b><span class="label">Admin</span></div>
+      <div style="display:grid;grid-template-columns:70px repeat(3,1fr);font-size:14px">
+        <div></div>${['Dr. Khan', 'Dr. Brooks', 'Sara M.'].map((s) => `<div style="padding:12px;font-weight:600;border-left:1px solid var(--line)">${s}</div>`).join('')}
+        ${['09:00', '10:00', '11:00', '12:00', '13:00'].map((t, r) => `<div class="mono" style="padding:12px;color:var(--muted);border-top:1px solid var(--line);height:86px">${t}</div>` +
+          [0, 1, 2].map((c) => {
+            const a = { '0,0': ['Ayesha Khan', 'Consultation'], '0,1': ['Daniel Brooks', 'Follow-up'], '1,0': ['Mariam Ali', 'Consultation'], '1,2': ['Tom Fletcher', 'Treatment'], '2,1': ['Sara Malik', 'Follow-up'], '3,0': ['Bilal Ahmed', 'Consultation'], '3,2': ['Emma Clarke', 'Treatment'], '4,1': ['Hassan Raza', 'Follow-up'] }[r + ',' + c];
+            return `<div style="border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px">${a ? `<div style="background:var(--tint);border-left:3px solid var(--accent);border-radius:6px;padding:8px 10px;height:72px"><div style="font-weight:600">${a[0]}</div><div style="color:var(--soft);font-size:13px">${a[1]}</div></div>` : ''}</div>`;
+          }).join('')).join('')}
+      </div></div>`,
+  },
+
+  // ── Gig 4: Redesign & speed ──
+  'g4-1': {
+    h: 'Slow site? <em>Fixed.</em>', chips: ['Redesign', 'Speed', 'SEO kept'],
+    v: (() => {
+      const gauge = (color, word, pos = 'bottom:-26px') => `<div style="position:absolute;right:-18px;${pos};width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:var(--float);display:grid;place-items:center">
+        <div style="width:88px;height:88px;border-radius:50%;border:8px solid ${color};display:grid;place-items:center;font-weight:600;font-size:18px;color:${color}">${word}</div></div>`;
+      const old = `<div style="height:300px;background:#e9e6df;padding:14px;filter:grayscale(.3)">
+        <div style="height:28px;background:#b9b2a3;margin-bottom:10px"></div>
+        <div style="display:flex;gap:10px"><div style="width:30%;height:200px;background:#cfc8b8"></div><div style="flex:1">${'<div style="height:14px;background:#d6d0c2;margin-bottom:9px"></div>'.repeat(8)}</div></div>
+        <div style="height:36px;background:#c2bba9;margin-top:10px"></div></div>`;
+      return `<div style="position:absolute;left:600px;top:120px;width:380px">${browser('position:relative;width:380px;box-shadow:none', old)}
+          <div class="label" style="margin-top:14px;font-size:16px">Before</div>${gauge('var(--bad)', 'Slow', 'top:-26px')}</div>
+        <div style="position:absolute;left:820px;top:330px;width:440px">${browser('position:relative;width:440px', crop('boutique-destockage.webp', 0, 0, 1440, 688, 440 / 1440))}${gauge('var(--ok)', 'Fast')}</div>`;
+    })(),
+  },
+  'g4-2': {
+    h: 'Core Web Vitals, <em>green</em>', chips: ['Lighthouse', 'Before/after report'],
+    v: `<div class="card" style="left:680px;top:150px;width:520px">${vitals('Target scores')}</div>`,
+  },
+  'g4-3': {
+    h: 'Redesigned in <em>React</em>', chips: ['React', 'Tailwind CSS', 'Vercel'],
+    v: browser('left:620px;top:100px;width:680px', crop('ppwr-checklist.webp', 0, 0, 1440, 600, 680 / 1440))
+      + `<div class="panel" style="left:700px;top:430px;width:500px">
+      <div class="tab"><span class="c">●</span> deploy · production</div>
+<pre><span class="m">$</span> npm run build
+<span class="c">✓</span> built for production
+<span class="m">$</span> npm run deploy
+<span class="c">✓ deployed</span> <span class="m">· live on your domain</span></pre></div>`,
+  },
+
+  // ── Gig 5: 3D product viewer ──
+  'g5-1': {
+    h: 'Your product, <em>in 3D</em>', chips: ['Three.js', 'WebGL', 'Blender'],
+    v: `<div class="card" style="left:670px;top:110px;width:580px;border-color:#2a2d2a;background:#131512">
+      ${crop('defy-sneaker-concept.webp', 640, 130, 640, 490, 580 / 640)}
+      <span class="pill" style="position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.1);color:#e6edf3;font-size:15px;padding:8px 14px">⟲ Drag to rotate</span></div>`,
+  },
+  'g5-2': {
+    h: 'Spin, zoom, <em>customize</em>', chips: ['Colorways', 'Sizes', 'Materials'],
+    v: `<div class="card" style="left:640px;top:72px;width:600px;padding:24px">
+      <div style="border-radius:10px;overflow:hidden;background:#131512">${SHOE(552 / 420)}</div>
+      <div class="label" style="margin-top:20px;font-size:15px">Colorway</div>
+      <div style="display:flex;gap:12px;margin-top:10px">
+        ${['', 'hue-rotate(150deg)', 'hue-rotate(260deg)', 'grayscale(1) brightness(.75)'].map((f, i) =>
+          `<div style="border-radius:10px;overflow:hidden;background:#131512;outline:${i ? '1px solid var(--line)' : '2px solid var(--accent)'};outline-offset:3px">${SHOE(128 / 420, `filter:${f || 'none'}`)}</div>`).join('')}
+      </div></div>`,
+  },
+  'g5-3': {
+    h: 'Blender → <em>your website</em>', chips: ['glTF / GLB', 'Three.js'],
+    v: `<div class="panel" style="left:620px;top:110px;width:440px">
+      <div class="tab"><span class="c">●</span> viewer.js</div>
+<pre><span class="m">// exported from Blender</span>
+<span class="k">const</span> loader = <span class="k">new</span> <span class="f">GLTFLoader</span>();
+loader.<span class="f">load</span>(<span class="s">'/sneaker.glb'</span>,
+  (gltf) => scene.<span class="f">add</span>(gltf.scene));
+controls.<span class="n">autoRotate</span> = <span class="k">true</span>;</pre></div>`
+      + browser('left:780px;top:330px;width:500px', `<div style="background:#131512">${SHOE(500 / 420)}</div>`),
+  },
+};
+
+const id = new URLSearchParams(location.search).get('s');
+const render = (k) => { const s = SLIDES[k]; return `<section class="slide" id="${k}">
+  <div class="eyebrow"><img src="../public/logo.png" alt=""><span><i class="led"></i>Websites &amp; web apps</span></div>
+  ${s.v}
+  <div class="copy"><h1>${s.h}</h1><div class="chips">${s.chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div></div>
+</section>`; };
+document.body.classList.toggle('one', !!id);
+document.getElementById('root').outerHTML = id ? render(id) : `<div class="sheet">${Object.keys(SLIDES).map(render).join('')}</div>`;
+</script>
+</body>
+</html>

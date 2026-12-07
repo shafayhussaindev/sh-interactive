@@ -73,6 +73,35 @@ export function initReveals() {
           clearProps: 'transform',
         }),
     });
+
+    // Screenshots marked [data-settle] start slightly zoomed in their frame and settle to 1:1 as they
+    // scroll up into view, like a camera finding focus. The frame itself never moves.
+    gsap.utils.toArray('[data-settle]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { scale: 1.12, transformOrigin: '50% 0%' },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } },
+      );
+    });
+
+    // The stack belt answers the scroll: it speeds up while the page moves, runs backwards when the
+    // reader scrolls up, and eases back to its idle drift when they stop.
+    gsap.utils.toArray('.belt-track').forEach((track) => {
+      const [belt] = track.getAnimations();
+      if (!belt) return;
+      const state = { rate: 1 };
+      const apply = () => (belt.playbackRate = state.rate);
+      ScrollTrigger.create({
+        trigger: track,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          state.rate = gsap.utils.clamp(-10, 10, 1 + self.getVelocity() / 150);
+          apply();
+          gsap.to(state, { rate: 1, duration: 0.9, ease: EASE, overwrite: true, onUpdate: apply });
+        },
+      });
+    });
   });
 
   // Depth: product visuals marked [data-parallax="<px>"] drift that many pixels against the scroll,
@@ -105,7 +134,7 @@ export function initHollowFill(container) {
       {
         clipPath: 'inset(0 0% 0 0)',
         ease: 'none',
-        scrollTrigger: { trigger: container, start: 'top 78%', end: 'bottom 42%', scrub: 0.6 },
+        scrollTrigger: { trigger: container, start: 'top 85%', end: 'center 60%', scrub: 0.6 },
       },
     );
   });

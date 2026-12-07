@@ -28,7 +28,7 @@ export default function Capabilities() {
   return (
     <section id="capabilities" className="px-4 py-24 md:px-6 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading label="Capabilities" title="Software first, built to scale">
+        <SectionHeading label="Capabilities" title="Software first, built to scale" ink>
           Websites, landing pages and full-stack applications, engineered as one system from the database to the last
           interaction.
         </SectionHeading>

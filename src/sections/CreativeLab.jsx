@@ -7,7 +7,7 @@ export default function CreativeLab() {
   return (
     <section id="lab" className="px-4 py-24 md:px-6 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <SectionHeading label="Creative lab" title="Voice, brand, visuals, 3D and video">
             Creative work you can order on its own or bundle into any website or app, so it launches with assets made
             for it instead of stock.

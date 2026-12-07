@@ -65,14 +65,13 @@ export default function StoryScroll() {
       if (reduced()) return;
 
 
-      // As the story ends, the dashboard recedes so the cards below can take over.
+      // Once the last step's copy has been read and moves up, the dashboard fades back so the cards
+      // below can take over. No tilt: it stays square to the reader the whole time.
       gsap.to(sticky.current, {
-        scale: 0.86,
-        rotationX: 14,
-        transformPerspective: 1400,
+        scale: 0.94,
         autoAlpha: 0,
         ease: 'none',
-        scrollTrigger: { trigger: container.current, start: 'bottom 85%', end: 'bottom 30%', scrub: true },
+        scrollTrigger: { trigger: steps.current[STORY.length - 1], start: 'center 40%', end: 'bottom 40%', scrub: true },
       });
     });
 

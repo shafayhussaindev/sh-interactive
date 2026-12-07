@@ -9,7 +9,7 @@ export default function ProjectShot({ project, className = '', eager = false }) 
         <span className="size-2 rounded-full bg-strong" />
         <span className="label ml-2 truncate">{domain}</span>
       </div>
-      <div className="zoom-media">
+      <div className="zoom-media" data-settle>
         <img
           src={project.image}
           alt={project.alt}

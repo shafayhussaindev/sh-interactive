@@ -24,8 +24,9 @@ function usePipeline(list) {
       const trigger = ScrollTrigger.create({
         trigger: list.current,
         start: 'top 75%',
-        end: 'bottom 45%',
-        onUpdate: (self) => update(self.progress),
+        end: 'clamp(bottom 45%)', // clamp: the section sits above the footer, so 'bottom 45%' can be past the page end
+        // Smooth scroll can stop a pixel short of the page end, so the last 2% counts as finished.
+        onUpdate: (self) => update(self.progress > 0.98 ? 1 : self.progress),
       });
       update(trigger.progress);
       return () => steps.forEach((step) => (step.dataset.state = 'done'));

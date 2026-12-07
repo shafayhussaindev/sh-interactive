@@ -13,7 +13,7 @@ export default function Manifesto() {
     <section className="px-4 py-24 md:px-6 md:py-32">
       <div
         ref={ref}
-        className="relative mx-auto max-w-4xl text-center text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-[1.2] tracking-[-0.025em] text-balance"
+        className="relative mx-auto max-w-6xl text-center text-[clamp(2.25rem,5.2vw,4.5rem)] font-medium leading-[1.1] tracking-[-0.025em] text-balance"
       >
         <p className="hollow" aria-hidden="true">
           {STATEMENT}

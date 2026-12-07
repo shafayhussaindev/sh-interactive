@@ -213,7 +213,7 @@ export const VIEW_LABELS = { stock: 'inventory', bookings: 'bookings', admin: 'a
 export const ANGLES = {
   stock: { rotationY: -12, rotationX: 4 },
   bookings: { rotationY: -12, rotationX: 4 },
-  admin: { rotationY: -22, rotationX: 6 },
+  admin: { rotationY: -12, rotationX: 4 },
 };
 
 const LIFT = '0 26px 44px -18px rgba(16, 24, 40, 0.35)';

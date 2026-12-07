@@ -146,10 +146,26 @@ export default function HeroPreview() {
         .fromTo(q('.deploy-pending'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, '>0.2')
         .fromTo(q('.deploy-live'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, '<');
 
-      // Depth: the floating panels drift up a little faster than the dashboard as the hero scrolls away.
-      const depth = { trigger: el, start: 'top 60%', end: 'bottom top', scrub: true };
-      gsap.to(q('.depth-near'), { y: -30, ease: 'none', scrollTrigger: depth });
-      gsap.to(q('.depth-mid'), { y: -18, ease: 'none', scrollTrigger: depth });
+      // Scroll: the portal starts tipped back with the code and deploy panels tucked in behind it,
+      // and stands up to face the reader as the page scrolls, the panels sliding out to either side.
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: el, start: 0, end: 'center 40%', scrub: 0.6 },
+        })
+        .fromTo(
+          q('.stage'),
+          { rotateX: 24, scale: 0.9, y: 24, transformOrigin: '50% 100%' },
+          { rotateX: 0, scale: 1, y: 0 },
+          0,
+        )
+        .fromTo(q('.depth-near'), { x: 140, y: 48, scale: 0.9 }, { x: 0, y: 0, scale: 1 }, 0)
+        .fromTo(q('.depth-mid'), { x: -110, y: 56, scale: 0.9 }, { x: 0, y: 0, scale: 1 }, 0);
+
+      // Depth: then the floating panels drift up a little faster than the window as the hero leaves.
+      const depth = { trigger: el, start: 'center 40%', end: 'bottom top', scrub: true };
+      gsap.to(q('.depth-near'), { yPercent: -15, ease: 'none', scrollTrigger: depth });
+      gsap.to(q('.depth-mid'), { yPercent: -10, ease: 'none', scrollTrigger: depth });
     });
     return () => mm.revert();
   }, []);
@@ -159,10 +175,10 @@ export default function HeroPreview() {
       ref={root}
       role="img"
       aria-label="A clinic booking portal with this week's bookings chart and today's appointments, the API code behind it, and the deploy log that put it live"
-      className="hero-in relative pb-28 lg:pb-20"
+      className="hero-in relative pb-28 [perspective:1400px] lg:pb-20"
     >
       {/* App window */}
-      <div className="relative overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-float)]">
+      <div className="stage relative overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-float)]">
         {toast && (
           <p
             key={toast.id}
