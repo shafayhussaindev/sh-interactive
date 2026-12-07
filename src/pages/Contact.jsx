@@ -11,7 +11,7 @@ export default function Contact() {
       <main id="top">
         <ContactSection />
       </main>
-      <Footer />
+      <Footer cta={false} />
     </SmoothScrollProvider>
   );
 }

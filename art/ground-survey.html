@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<!--
+    THIS IS A TEMPLATE THAT SHOULD BE USED EVERY TIME AND MODIFIED.
+    WHAT TO KEEP:
+    ✓ Overall structure (header, sidebar, main content)
+    ✓ Anthropic branding (colors, fonts, layout)
+    ✓ Seed navigation section (always include this)
+    ✓ Self-contained artifact (everything inline)
+
+    WHAT TO CREATIVELY EDIT:
+    ✗ The p5.js algorithm (implement YOUR vision)
+    ✗ The parameters (define what YOUR art needs)
+    ✗ The UI controls (match YOUR parameters)
+
+    Let your philosophy guide the implementation.
+    The world is your oyster - be creative!
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ground Survey · Generative Viewer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Anthropic Brand Colors */
+        :root {
+            --anthropic-dark: #141413;
+            --anthropic-light: #faf9f5;
+            --anthropic-mid-gray: #b0aea5;
+            --anthropic-light-gray: #e8e6dc;
+            --anthropic-orange: #d97757;
+            --anthropic-blue: #6a9bcc;
+            --anthropic-green: #788c5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--anthropic-light) 0%, #f5f3ee 100%);
+            min-height: 100vh;
+            color: var(--anthropic-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar h1 {
+            font-family: 'Lora', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: var(--anthropic-mid-gray);
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        /* Control Sections */
+        .control-section {
+            margin-bottom: 32px;
+        }
+
+        .control-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--anthropic-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-section h3::before {
+            content: '•';
+            color: var(--anthropic-orange);
+            font-weight: bold;
+        }
+
+        /* Seed Controls */
+        .seed-input {
+            width: 100%;
+            background: var(--anthropic-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--anthropic-light-gray);
+            text-align: center;
+        }
+
+        .seed-input:focus {
+            outline: none;
+            border-color: var(--anthropic-orange);
+            box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.1);
+            background: white;
+        }
+
+        .seed-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .regen-button {
+            margin-bottom: 0;
+        }
+
+        /* Parameter Controls */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: var(--anthropic-light-gray);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #c86641;
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* Color Pickers */
+        .color-group {
+            margin-bottom: 16px;
+        }
+
+        .color-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            margin-bottom: 4px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-container input[type="color"] {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Buttons */
+        .button {
+            background: var(--anthropic-orange);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #c86641;
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.secondary {
+            background: var(--anthropic-blue);
+        }
+
+        .button.secondary:hover {
+            background: #5a8bb8;
+        }
+
+        .button.tertiary {
+            background: var(--anthropic-green);
+        }
+
+        .button.tertiary:hover {
+            background: #6b7b52;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .button-row .button {
+            flex: 1;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(20, 20, 19, 0.1);
+            background: white;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Responsive - Stack on mobile */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .canvas-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Control Sidebar -->
+        <div class="sidebar">
+            <!-- Headers (CUSTOMIZE THIS FOR YOUR ART) -->
+            <h1>Ground Survey</h1>
+            <div class="subtitle">Contour lines of a seeded, invisible terrain. Hero background for SH Interactive.</div>
+
+            <!-- Seed Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="265346" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+            </div>
+
+            <!-- Parameters Section (CUSTOMIZE THIS FOR YOUR ART) -->
+            <div class="control-section">
+                <h3>Parameters</h3>
+                
+                <div class="control-group">
+                    <label>Landform Scale</label>
+                    <div class="slider-container">
+                        <input type="range" id="scale" min="0.6" max="3.5" step="0.05" value="1.5" oninput="updateParam('scale', this.value)">
+                        <span class="value-display" id="scale-value">1.5</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Surface Detail</label>
+                    <div class="slider-container">
+                        <input type="range" id="detail" min="0" max="0.8" step="0.01" value="0.32" oninput="updateParam('detail', this.value)">
+                        <span class="value-display" id="detail-value">0.32</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Ground Tilt</label>
+                    <div class="slider-container">
+                        <input type="range" id="tilt" min="0" max="2" step="0.05" value="0.9" oninput="updateParam('tilt', this.value)">
+                        <span class="value-display" id="tilt-value">0.9</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Contour Levels</label>
+                    <div class="slider-container">
+                        <input type="range" id="levels" min="12" max="70" step="1" value="38" oninput="updateParam('levels', this.value)">
+                        <span class="value-display" id="levels-value">38</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Line Opacity</label>
+                    <div class="slider-container">
+                        <input type="range" id="alpha" min="0.03" max="0.3" step="0.005" value="0.085" oninput="updateParam('alpha', this.value)">
+                        <span class="value-display" id="alpha-value">0.085</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Drift Speed</label>
+                    <div class="slider-container">
+                        <input type="range" id="drift" min="0" max="4" step="0.1" value="1" oninput="updateParam('drift', this.value)">
+                        <span class="value-display" id="drift-value">1</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Bottom Fade From</label>
+                    <div class="slider-container">
+                        <input type="range" id="fadeBottom" min="0.2" max="1" step="0.01" value="0.65" oninput="updateParam('fadeBottom', this.value)">
+                        <span class="value-display" id="fadeBottom-value">0.65</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colors Section (OPTIONAL - CUSTOMIZE OR REMOVE) -->
+            <div class="control-section">
+                <h3>Colors</h3>
+                
+                <div class="color-group">
+                    <label>Paper</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="paper" value="#fafaf9" onchange="updateColor('paper', this.value)">
+                        <span class="color-value" id="paper-value">#fafaf9</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Ink</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="ink" value="#0a0a0b" onchange="updateColor('ink', this.value)">
+                        <span class="color-value" id="ink-value">#0a0a0b</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Datum (accent)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="accent" value="#2b3fd6" onchange="updateColor('accent', this.value)">
+                        <span class="color-value" id="accent-value">#2b3fd6</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Actions</h3>
+                <div class="button-row">
+                    <button class="button" onclick="initializeSystem()">Regenerate</button>
+                    <button class="button" onclick="resetParameters()">Reset</button>
+                </div>
+                <div class="button-row" style="margin-top:8px">
+                    <button class="button secondary" onclick="saveCanvas('ground-survey-' + params.seed, 'png')">Download PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Initializing generative art...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // GENERATIVE ART PARAMETERS - CUSTOMIZE FOR YOUR ALGORITHM
+        // ═══════════════════════════════════════════════════════════════════════
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // GROUND SURVEY CORE (same as src/lib/groundSurvey.js)
+        // ═══════════════════════════════════════════════════════════════════════
+        // Ground Survey: contour lines of a seeded, invisible terrain that slowly reshapes itself
+        // (see art/ground-survey.md). Plain Canvas 2D, no dependencies. Same seed + same time = same frame.
+        // art/ground-survey.html embeds a copy of this file for exploring seeds; keep the two in step.
+
+        const SURVEY_DEFAULTS = {
+          seed: 265346,
+          scale: 1.5, // broad swells across the sheet (lower = larger landforms)
+          detail: 0.32, // weight of the finer octaves against the swell
+          tilt: 0.9, // how strongly the ground falls away toward one corner
+          levels: 38, // contour count across the full height range
+          alpha: 0.085, // ink opacity of an ordinary contour; index contours are 2x
+          drift: 1, // speed of the terrain's change over time (0 = still)
+          step: 6, // sample grid in CSS px; larger is cheaper and slightly softer
+          fadeBottom: 0.65, // the drawing fades out from this fraction of the height down
+          ink: '10, 10, 11',
+          accent: '43, 63, 214',
+        };
+
+        // mulberry32: tiny, fast, well-distributed seeded PRNG.
+        function prng(seed) {
+          let a = seed >>> 0;
+          return () => {
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // Classic 2D gradient noise on a seeded permutation table. Range roughly [-1, 1].
+        function gradientNoise(rand) {
+          const perm = [...Array(256).keys()];
+          for (let i = 255; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [perm[i], perm[j]] = [perm[j], perm[i]];
+          }
+          const p = new Uint8Array(512);
+          for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
+          const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+          const grad = (h, x, y) => ((h & 1 ? -x : x) + (h & 2 ? -y : y)) * (h & 4 ? 0.7071 : 1);
+          return (x, y) => {
+            const xi = Math.floor(x);
+            const yi = Math.floor(y);
+            const X = xi & 255;
+            const Y = yi & 255;
+            x -= xi;
+            y -= yi;
+            const u = fade(x);
+            const v = fade(y);
+            const aa = p[p[X] + Y];
+            const ab = p[p[X] + Y + 1];
+            const ba = p[p[X + 1] + Y];
+            const bb = p[p[X + 1] + Y + 1];
+            const x1 = grad(aa, x, y) + u * (grad(ba, x - 1, y) - grad(aa, x, y));
+            const x2 = grad(ab, x, y - 1) + u * (grad(bb, x - 1, y - 1) - grad(ab, x, y - 1));
+            return x1 + v * (x2 - x1);
+          };
+        }
+
+        // Marching-squares edge pairs per case (corner bits: top-left 8, top-right 4, bottom-right 2, bottom-left 1;
+        // edges: 0 top, 1 right, 2 bottom, 3 left). Saddles (5, 10) are split so the lone corners are isolated.
+        const SEGMENTS = [[], [3, 2], [2, 1], [3, 1], [0, 1], [0, 1, 3, 2], [0, 2], [0, 3], [0, 3], [0, 2], [0, 3, 2, 1], [0, 1], [3, 1], [1, 2], [3, 2], []];
+
+        // Builds a survey for one seed. Returns render(ctx, w, h, time): draws the frame at `time` seconds into a
+        // context sized w×h CSS pixels (apply any devicePixelRatio transform first).
+        function createSurvey(options = {}) {
+          const o = { ...SURVEY_DEFAULTS, ...options };
+          const rand = prng(o.seed);
+          const noise = gradientNoise(rand);
+          const ox = rand() * 100;
+          const oy = rand() * 100;
+          const angle = rand() * Math.PI * 2;
+          const tx = Math.cos(angle);
+          const ty = Math.sin(angle);
+          const datum = Math.floor(o.levels * (0.42 + rand() * 0.2));
+          // Each octave drifts along its own heading at its own pace, so the ground reshapes rather than slides.
+          const heading = [rand(), rand(), rand()].map((r) => r * Math.PI * 2);
+          const pace = [0.011, 0.023, 0.041];
+          let field = new Float32Array(0);
+
+          // Crossing point of level t along edge e of the cell at (x0, y0), written into out[k], out[k + 1].
+          const crossing = (e, t, x0, y0, s, a, b, c, d, out, k) => {
+            if (e === 0) (out[k] = x0 + (s * (t - a)) / (b - a)), (out[k + 1] = y0);
+            else if (e === 1) (out[k] = x0 + s), (out[k + 1] = y0 + (s * (t - b)) / (c - b));
+            else if (e === 2) (out[k] = x0 + (s * (t - d)) / (c - d)), (out[k + 1] = y0 + s);
+            else (out[k] = x0), (out[k + 1] = y0 + (s * (t - a)) / (d - a));
+          };
+          const pts = new Float32Array(4);
+
+          return function render(ctx, w, h, time = 0) {
+            // Features scale with the longer side so the ground keeps its character from phone to wide desktop.
+            const step = o.step;
+            const cols = Math.ceil(w / step) + 1;
+            const rows = Math.ceil(h / step) + 1;
+            const stride = cols + 1;
+            const span = Math.max(w, h);
+            const size = stride * (rows + 1);
+            if (field.length !== size) field = new Float32Array(size);
+
+            const s = o.scale;
+            const t = time * o.drift;
+            const d0x = Math.cos(heading[0]) * pace[0] * t;
+            const d0y = Math.sin(heading[0]) * pace[0] * t;
+            const d1x = Math.cos(heading[1]) * pace[1] * t;
+            const d1y = Math.sin(heading[1]) * pace[1] * t;
+            const d2x = Math.cos(heading[2]) * pace[2] * t;
+            const d2y = Math.sin(heading[2]) * pace[2] * t;
+            let min = Infinity;
+            let max = -Infinity;
+            for (let j = 0; j <= rows; j++) {
+              const v = (j * step) / span;
+              for (let i = 0; i <= cols; i++) {
+                const u = (i * step) / span;
+                const value =
+                  noise(u * s + ox + d0x, v * s + oy + d0y) +
+                  o.detail * noise(u * s * 2.3 + oy + d1x, v * s * 2.3 - ox + d1y) +
+                  o.detail * 0.36 * noise(u * s * 5.1 - ox + d2x, v * s * 5.1 + oy + d2y) +
+                  o.tilt * (u * tx + v * ty);
+                field[j * stride + i] = value;
+                if (value < min) min = value;
+                if (value > max) max = value;
+              }
+            }
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            for (let k = 0; k < o.levels; k++) {
+              const level = min + ((k + 0.5) * (max - min)) / o.levels;
+              ctx.beginPath();
+              for (let j = 0; j < rows; j++) {
+                const y0 = j * step;
+                for (let i = 0; i < cols; i++) {
+                  const a = field[j * stride + i];
+                  const b = field[j * stride + i + 1];
+                  const c = field[(j + 1) * stride + i + 1];
+                  const d = field[(j + 1) * stride + i];
+                  const segs = SEGMENTS[((a > level) << 3) | ((b > level) << 2) | ((c > level) << 1) | (d > level)];
+                  if (!segs.length) continue;
+                  const x0 = i * step;
+                  // Linear interpolation of the crossing along each edge keeps the line smooth at any grid size.
+                  for (let n = 0; n < segs.length; n += 2) {
+                    crossing(segs[n], level, x0, y0, step, a, b, c, d, pts, 0);
+                    crossing(segs[n + 1], level, x0, y0, step, a, b, c, d, pts, 2);
+                    ctx.moveTo(pts[0], pts[1]);
+                    ctx.lineTo(pts[2], pts[3]);
+                  }
+                }
+              }
+              if (k === datum) {
+                ctx.strokeStyle = `rgba(${o.accent}, 0.5)`;
+                ctx.lineWidth = 1.25;
+              } else {
+                // Every fifth level is an index contour, drawn heavier, as on a printed survey sheet.
+                ctx.strokeStyle = `rgba(${o.ink}, ${k % 5 === 0 ? o.alpha * 2 : o.alpha})`;
+                ctx.lineWidth = k % 5 === 0 ? 1 : 0.75;
+              }
+              ctx.stroke();
+            }
+
+            // The sheet is drawn edge to edge and only dissolves toward the bottom, into the next section.
+            if (o.fadeBottom < 1) {
+              ctx.globalCompositeOperation = 'destination-in';
+              const down = ctx.createLinearGradient(0, h * o.fadeBottom, 0, h);
+              down.addColorStop(0, 'rgba(0,0,0,1)');
+              down.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = down;
+              ctx.fillRect(0, 0, w, h);
+              ctx.globalCompositeOperation = 'source-over';
+            }
+          };
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // PARAMETERS
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+        let params = { seed: 265346, scale: 1.5, detail: 0.32, tilt: 0.9, levels: 38, alpha: 0.085, drift: 1, fadeBottom: 0.65,
+            paper: '#fafaf9', ink: '#0a0a0b', accent: '#2b3fd6' };
+        let defaultParams = {...params};
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // P5.JS SETUP: a hero-shaped sheet; the ground reshapes itself slowly over time
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const W = 1600, H = 1000;
+        let render;
+        let time = 0;
+
+        function setup() {
+            const canvas = createCanvas(W, H);
+            canvas.parent('canvas-container');
+            pixelDensity(2);
+            frameRate(24);
+            document.querySelector('.loading').style.display = 'none';
+            initializeSystem();
+        }
+
+        // Rebuilds the survey for the current seed and parameters; the clock keeps running.
+        function initializeSystem() {
+            render = createSurvey({ ...params, step: 8, ink: hexToRgb(params.ink), accent: hexToRgb(params.accent) });
+        }
+
+        function draw() {
+            if (!render) return;
+            time += Math.min(deltaTime, 100) / 1000;
+            const ctx = drawingContext;
+            ctx.save();
+            render(ctx, W, H, time);
+            ctx.restore();
+            // Paper behind the survey (drawn underneath, so the fade only shapes the lines).
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillStyle = params.paper;
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // UI CONTROL HANDLERS
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const SLIDERS = ['scale', 'detail', 'tilt', 'levels', 'alpha', 'drift', 'fadeBottom'];
+
+        function updateParam(name, value) {
+            params[name] = name === 'levels' ? parseInt(value) : parseFloat(value);
+            document.getElementById(name + '-value').textContent = value;
+            initializeSystem();
+        }
+
+        function updateColor(id, value) {
+            params[id] = value;
+            document.getElementById(id + '-value').textContent = value;
+            initializeSystem();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SEED CONTROL FUNCTIONS - ALWAYS KEEP THESE
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateSeedDisplay() {
+            document.getElementById('seed-input').value = params.seed;
+        }
+
+        function updateSeed() {
+            let input = document.getElementById('seed-input');
+            let newSeed = parseInt(input.value);
+            if (newSeed && newSeed > 0) {
+                params.seed = newSeed;
+                initializeSystem();
+            } else {
+                // Reset to current seed if invalid
+                updateSeedDisplay();
+            }
+        }
+
+        function previousSeed() {
+            params.seed = Math.max(1, params.seed - 1);
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function nextSeed() {
+            params.seed = params.seed + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function randomSeedAndUpdate() {
+            params.seed = Math.floor(Math.random() * 999999) + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function resetParameters() {
+            params = {...defaultParams};
+            
+            SLIDERS.forEach((k) => {
+                document.getElementById(k).value = params[k];
+                document.getElementById(k + '-value').textContent = params[k];
+            });
+            ['paper', 'ink', 'accent'].forEach((k) => {
+                document.getElementById(k).value = params[k];
+                document.getElementById(k + '-value').textContent = params[k];
+            });
+
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        // Initialize UI on load
+        window.addEventListener('load', function() {
+            updateSeedDisplay();
+        });
+    </script>
+</body>
+</html>

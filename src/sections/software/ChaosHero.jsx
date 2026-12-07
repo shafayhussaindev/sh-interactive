@@ -190,7 +190,7 @@ export default function ChaosHero() {
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div>
           <p className="hero-in eyebrow">Business software</p>
-          <h1 className="hero-in mt-4 text-[clamp(2.75rem,5.4vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance">
+          <h1 className="hero-in t-h1 mt-6 text-balance">
             Stop running your business out of four registers.
           </h1>
           <p className="hero-in mt-6 max-w-[34rem] text-lg text-soft">

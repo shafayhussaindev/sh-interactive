@@ -17,33 +17,30 @@ export default function Projects() {
     <SmoothScrollProvider>
       <Nav />
       <main>
-        <section id="top" data-enter className="px-4 pb-24 pt-32 md:px-6 md:pt-40">
+        <section id="top" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               as="h1"
               label="Projects"
               title="Projects I have built and shipped"
-              size="text-[clamp(2.25rem,4.2vw,3.5rem)]"
+              size="t-h1"
             >
               Websites, web apps and business software I have engineered, from first sketch to production. Open any project for the full
               case study: the problem, the solution and how it was built.
             </SectionHeading>
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="mt-16 grid gap-6 md:mt-20 lg:grid-cols-2">
               {PROJECTS.map((p, i) => (
                 <article
                   key={p.index}
-                  className="gloss-card reveal group relative flex flex-col overflow-hidden rounded-xl p-4 md:p-5"
+                  className="card reveal group relative flex flex-col overflow-hidden p-4 md:p-5"
                 >
-                  <span aria-hidden="true" className="sheen-track">
-                    <span className="sheen-band" />
-                  </span>
                   <ProjectShot project={p} eager={i < 2} />
                   <div className="flex flex-1 flex-col px-1 pt-5">
                     <p className="eyebrow">
                       {p.index} · {p.category}
                     </p>
-                    <h2 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.01em]">{p.title}</h2>
+                    <h2 className="mt-4 text-[22px] font-medium leading-tight tracking-[-0.02em]">{p.title}</h2>
                     <p className="mt-3 text-soft">{p.summary}</p>
                     <p className="label mt-4">{p.tags.join(' · ')}</p>
                     <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-4">

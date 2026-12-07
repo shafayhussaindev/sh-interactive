@@ -60,19 +60,19 @@ export default function Contact() {
   const sending = status === 'sending';
 
   return (
-    <section id="contact" data-enter className="px-4 pb-24 pt-32 md:px-6 md:pb-32 md:pt-40">
+    <section id="contact" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading
             as="h1"
             label="Start a project"
             title="Have a build in mind?"
-            size="text-[clamp(2.25rem,4.2vw,3.5rem)]"
+            size="t-h1"
           >
             Tell me what you need and where it is headed. Every inquiry gets a direct reply from me. I'm based in Pakistan and work remotely with clients wherever they are.
           </SectionHeading>
           <p className="reveal mt-6 flex items-center gap-2 text-sm text-soft">
-            <span className="led size-2 rounded-full bg-ok" />
+            <span className="size-1.5 bg-ok" />
             Available for select projects
           </p>
 
@@ -114,7 +114,7 @@ export default function Contact() {
                     onChange={() => status === 'scope' && setStatus(null)}
                     className="peer sr-only"
                   />
-                  <span className="key inline-flex h-9 items-center rounded-lg px-3 text-sm text-soft hover:text-ink">
+                  <span className="key inline-flex h-9 items-center rounded-[var(--radius)] px-3 text-sm text-soft hover:text-ink">
                     {s}
                   </span>
                 </label>

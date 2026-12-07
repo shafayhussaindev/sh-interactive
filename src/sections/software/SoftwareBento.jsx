@@ -8,41 +8,13 @@ import { SOFTWARE } from '../../data/software';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HOVER = '(hover: hover) and (prefers-reduced-motion: no-preference)';
-
-// Hover: an accent spotlight follows the pointer along the card's border. The card itself stays flat.
-function useSpotlight(card, blob) {
-  useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add(HOVER, () => {
-      const el = card.current;
-      const bx = gsap.quickTo(blob.current, 'x', { duration: 0.35, ease: 'brand' });
-      const by = gsap.quickTo(blob.current, 'y', { duration: 0.35, ease: 'brand' });
-      const move = (e) => {
-        const r = el.getBoundingClientRect();
-        bx(e.clientX - r.left);
-        by(e.clientY - r.top);
-      };
-      el.addEventListener('pointermove', move);
-      return () => el.removeEventListener('pointermove', move);
-    });
-    return () => mm.revert();
-  }, [card, blob]);
-}
-
 function Card({ item }) {
-  const card = useRef(null);
-  const blob = useRef(null);
-  useSpotlight(card, blob);
   const [from, to] = item.weeks;
 
   return (
     <div className={`js-bento layer-3d ${item.wide ? 'md:col-span-2' : ''}`}>
-      <article ref={card} className="spot-card layer-3d h-full">
-        <span aria-hidden="true" className="spot-ring">
-          <span ref={blob} className="spot-blob" />
-        </span>
-        <div className={`spot-body grid gap-6 p-6 ${item.preview ? 'lg:grid-cols-2' : ''}`}>
+      <article className="card layer-3d h-full">
+        <div className={`grid h-full gap-6 p-6 md:p-8 ${item.preview ? 'lg:grid-cols-2' : ''}`}>
           <div className="flex flex-col">
             <div className="flex items-center justify-between gap-4">
               <MaterialIcon name={item.icon} size={20} className="text-muted" />
@@ -155,12 +127,12 @@ export default function SoftwareBento() {
   }, []);
 
   return (
-    <section className="px-4 py-24 md:px-6 md:py-32">
+    <section className="section border-t border-line">
       <div className="mx-auto max-w-6xl">
         <SectionHeading label="What I build" title="Four systems, shaped around your business">
           Not on the list? It almost certainly still fits.
         </SectionHeading>
-        <div ref={grid} className="stage-3d mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={grid} className="stage-3d mt-16 grid md:mt-20 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SOFTWARE.map((item) => (
             <Card key={item.id} item={item} />
           ))}

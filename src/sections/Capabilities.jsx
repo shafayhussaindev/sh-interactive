@@ -26,24 +26,21 @@ function RequestLog() {
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="px-4 py-24 md:px-6 md:py-32">
+    <section id="capabilities" className="section">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading label="Capabilities" title="Software first, built to scale" ink>
+        <SectionHeading label="Capabilities" title="Software first, built to scale">
           Websites, landing pages and full-stack applications, engineered as one system from the database to the last
           interaction.
         </SectionHeading>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {CAPABILITIES.map((c, i) => (
-            <article
-              key={c.title}
-              className={`reveal card flex flex-col p-6 md:p-8 ${c.wide ? 'md:col-span-2' : 'md:min-h-[360px]'}`}
-            >
+        <div className="reveal ruled mt-16 md:mt-20 md:grid-cols-2">
+          {CAPABILITIES.map((c) => (
+            <article key={c.title} className={`flex flex-col p-6 md:p-10 ${c.wide ? 'md:col-span-2' : 'md:min-h-[420px]'}`}>
               <MaterialIcon name={c.icon} size={20} className="text-muted" />
               {c.icon === 'deployed_code' && <RequestLog />}
-              <h3 className={`text-xl font-semibold ${c.wide ? 'mt-10' : 'mt-auto pt-16'}`}>{c.title}</h3>
+              <h3 className={`text-[22px] font-medium tracking-[-0.02em] ${c.wide ? 'mt-12' : 'mt-auto pt-16'}`}>{c.title}</h3>
               <p className="mt-3 max-w-xl text-soft">{c.body}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-8 flex flex-wrap gap-2 border-t border-line pt-5">
                 {c.points.map((p) => (
                   <li key={p} className="tag">
                     {p}
@@ -54,8 +51,8 @@ export default function Capabilities() {
           ))}
         </div>
 
-        <div className="reveal mt-8 flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
-          <a href="/services" className="btn btn-secondary shrink-0 self-start md:self-auto">
+        <div className="reveal mt-10 flex">
+          <a href="/services" className="btn btn-secondary">
             Explore all services
             <MaterialIcon name="arrow_forward" size={18} />
           </a>

@@ -11,13 +11,13 @@ export default function Services() {
     <SmoothScrollProvider>
       <Nav />
       <main>
-        <section id="top" data-enter className="px-4 pb-24 pt-32 md:px-6 md:pt-40">
+        <section id="top" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               as="h1"
               label="Services"
               title="What I build for businesses"
-              size="text-[clamp(2.25rem,4.2vw,3.5rem)]"
+              size="t-h1"
             >
               Websites, web apps, business software and AI creative work, each planned, designed, built and delivered
               by me, from the first sketch to launch day. Open one to see exactly what the work involves and what you

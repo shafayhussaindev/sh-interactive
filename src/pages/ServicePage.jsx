@@ -13,7 +13,7 @@ export default function ServicePage({ service }) {
     <SmoothScrollProvider>
       <Nav />
       <main>
-        <section id="top" data-enter className="px-4 pb-24 pt-32 md:px-6 md:pt-40">
+        <section id="top" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
             <div>
               <nav aria-label="Breadcrumb" className="hero-in eyebrow">
@@ -24,11 +24,11 @@ export default function ServicePage({ service }) {
                 <span aria-current="page">{service.tag}</span>
               </nav>
               <h1
-                className="hero-in mt-4 text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance"
+                className="hero-in t-h1 mt-6 text-balance"
               >
                 {service.title}
               </h1>
-              <p className="hero-in mt-6 max-w-[36rem] text-lg text-soft">
+              <p className="hero-in t-lead mt-6 max-w-[36rem]">
                 {service.intro}
               </p>
               <div className="hero-in mt-10 flex flex-wrap gap-3">
@@ -47,10 +47,10 @@ export default function ServicePage({ service }) {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6 md:py-32">
+        <section className="section">
           <div className="mx-auto max-w-6xl">
             <SectionHeading label="How it works" title="What we do, step by step" />
-            <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-16 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
               {service.steps.map((step, i) => (
                 <li key={step.title} className="reveal groove pt-6">
                   <p className="label">0{i + 1}</p>
@@ -62,10 +62,10 @@ export default function ServicePage({ service }) {
           </div>
         </section>
 
-        <section id="what-you-get" className="px-4 py-24 md:px-6 md:py-32">
+        <section id="what-you-get" className="section">
           <div className="mx-auto max-w-6xl">
             <SectionHeading label="What you get" title="Everything included in the build" />
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.deliverables.map((d, i) => (
                 <li key={d.title} className="reveal card p-6">
                   <MaterialIcon name="check" size={20} className="text-muted" />
@@ -77,7 +77,7 @@ export default function ServicePage({ service }) {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6 md:py-32">
+        <section className="section">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
             <SectionHeading className="lg:col-span-5" label="Options" title="Features we can build in">
               Pick what your project needs. Anything not listed can be scoped during discovery.
@@ -117,7 +117,7 @@ export default function ServicePage({ service }) {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6 md:py-32">
+        <section className="section">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
             <SectionHeading className="lg:col-span-5" label="FAQ" title="Common questions" />
             <dl className="reveal divide-y divide-line border-y border-line lg:col-span-7">
@@ -131,10 +131,10 @@ export default function ServicePage({ service }) {
           </div>
         </section>
 
-        <section className="px-4 py-24 md:px-6 md:py-32">
+        <section className="section">
           <div className="mx-auto max-w-6xl">
             <SectionHeading label="More services" title="Often paired with" />
-            <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            <ul className="mt-16 grid gap-4 md:grid-cols-3">
               {others.map((s, i) => (
                 <li key={s.id} className="reveal">
                   <a

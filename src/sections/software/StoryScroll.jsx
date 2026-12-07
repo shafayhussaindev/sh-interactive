@@ -27,14 +27,14 @@ function Window({ view, step, winRef, className = '', children }) {
   );
 }
 
-// Desktop: three narrative blocks scroll on the left while an angled 3D dashboard stays pinned on the
-// right. Each block swings the dashboard into its view (Flip handles the size change) and lifts that
-// view's key widgets out along the Z axis.
+// Desktop: the whole story (heading, copy, dashboard) locks to the screen and the scroll steps through
+// three chapters in place, snapping to the nearest one when the reader stops. Each chapter cross-fades
+// its copy and swings the dashboard into its view (Flip handles the size change), lifting that view's
+// key widgets out along the Z axis. Nothing drifts freely while the story is on screen.
 // Phones: each block is followed by its own flat window that rises out of depth as it enters.
 export default function StoryScroll() {
   const container = useRef(null);
-  const steps = useRef([]);
-  const sticky = useRef(null);
+  const stage = useRef(null);
   const dash = useRef(null);
   const win = useRef(null);
   const flipState = useRef(null);
@@ -54,24 +54,18 @@ export default function StoryScroll() {
 
     mm.add('(min-width: 1024px)', () => {
       gsap.set(dash.current, ANGLES[STORY[0].view]);
-      steps.current.forEach((el, i) =>
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 55%',
-          end: 'bottom 55%',
-          onToggle: (self) => self.isActive && go(i),
-        }),
-      );
-      if (reduced()) return;
-
-
-      // Once the last step's copy has been read and moves up, the dashboard fades back so the cards
-      // below can take over. No tilt: it stays square to the reader the whole time.
-      gsap.to(sticky.current, {
-        scale: 0.94,
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: steps.current[STORY.length - 1], start: 'center 40%', end: 'bottom 40%', scrub: true },
+      const last = STORY.length - 1;
+      // One viewport of scroll per chapter change. Chapters sit at progress 0, ½ and 1, so snapping
+      // always lands on a whole chapter and the pin can still be entered and left at its ends.
+      ScrollTrigger.create({
+        trigger: stage.current,
+        start: 'top top',
+        end: `+=${last * 100}%`,
+        pin: true,
+        onUpdate: (self) => go(Math.round(self.progress * last)),
+        snap: reduced()
+          ? false
+          : { snapTo: 1 / last, duration: { min: 0.35, max: 0.8 }, delay: 0.08, ease: 'power2.inOut' },
       });
     });
 
@@ -92,6 +86,12 @@ export default function StoryScroll() {
 
     return () => mm.revert();
   }, [go]);
+
+  // A rail tick jumps straight to its chapter: scroll to that point of the pinned range.
+  const jump = (i) => {
+    const st = ScrollTrigger.getAll().find((t) => t.trigger === stage.current);
+    if (st) window.scrollTo({ top: st.start + ((st.end - st.start) * i) / (STORY.length - 1), behavior: reduced() ? 'auto' : 'smooth' });
+  };
 
   // Each step change: Flip the window's size, swing the dashboard in from edge-on to the view's angle,
   // then run the view's Z-axis pop-outs.
@@ -122,36 +122,54 @@ export default function StoryScroll() {
 
   return (
     <section id="story" ref={container} className="overflow-x-clip border-y border-line bg-surface px-4 md:px-6">
-      <div className="mx-auto max-w-6xl pt-24 md:pt-32">
+      <div ref={stage} className="mx-auto max-w-6xl pt-24 md:pt-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-16">
         <SectionHeading label="How it works" title="From four registers to one system" />
 
-        <div className="mt-8 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
           <div>
-            {STORY.map((s, i) => {
-              const StepView = VIEWS[s.view];
-              return (
-                <article
-                  key={s.view}
-                  ref={(el) => (steps.current[i] = el)}
-                  className="flex flex-col justify-center py-12 lg:min-h-[115svh] lg:py-0"
-                >
-                  <p className="eyebrow">{s.eyebrow}</p>
-                  <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance">
-                    {s.title}
-                  </h3>
-                  <p className="mt-4 max-w-[46ch] text-lg text-soft">{s.body}</p>
-                  <div className="mt-8 lg:hidden">
-                    <Window view={s.view} step={i} className="js-mobile-window">
-                      <StepView />
-                    </Window>
-                  </div>
-                </article>
-              );
-            })}
+            {/* Desktop: the chapters share one grid cell and cross-fade; phones read them in sequence. */}
+            <div className="lg:grid">
+              {STORY.map((s, i) => {
+                const StepView = VIEWS[s.view];
+                return (
+                  <article
+                    key={s.view}
+                    data-active={i === view.stage}
+                    className="chapter flex flex-col justify-center py-12 lg:py-0"
+                  >
+                    <p className="eyebrow">{s.eyebrow}</p>
+                    <h3 className="t-h2 mt-4 text-balance">{s.title}</h3>
+                    <p className="mt-4 max-w-[46ch] text-lg text-soft">{s.body}</p>
+                    <div className="mt-8 lg:hidden">
+                      <Window view={s.view} step={i} className="js-mobile-window">
+                        <StepView />
+                      </Window>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Where you are in the story, and a way to jump to any chapter. */}
+            <ol className="mt-12 hidden gap-2 lg:flex" aria-label="Story chapters">
+              {STORY.map((s, i) => (
+                <li key={s.view} className="flex-1">
+                  <button
+                    type="button"
+                    onClick={() => jump(i)}
+                    aria-current={i === view.stage ? 'step' : undefined}
+                    aria-label={s.eyebrow}
+                    className="group block w-full py-3"
+                  >
+                    <span className="block h-px bg-strong transition-colors duration-500 group-hover:bg-soft group-aria-[current=step]:h-0.5 group-aria-[current=step]:bg-accent" />
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="hidden lg:block">
-            <div ref={sticky} className="stage-3d sticky top-[max(96px,calc(50svh-250px))] pb-32">
+            <div className="stage-3d">
               <div className="preserve-3d">
                 <div ref={dash} className="space-3d layer-3d">
                   <Window view={STORY[view.stage].view} step={view.stage} winRef={win}>

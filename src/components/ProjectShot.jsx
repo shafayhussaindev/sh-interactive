@@ -2,14 +2,14 @@
 export default function ProjectShot({ project, className = '', eager = false }) {
   const domain = new URL(project.url).hostname;
   return (
-    <figure className={`overflow-hidden rounded-lg border border-line bg-surface ${className}`}>
+    <figure className={`overflow-hidden rounded-[4px] border border-line bg-surface ${className}`}>
       <div className="flex h-8 items-center gap-1.5 border-b border-line bg-deep px-3">
         <span className="size-2 rounded-full bg-strong" />
         <span className="size-2 rounded-full bg-strong" />
         <span className="size-2 rounded-full bg-strong" />
         <span className="label ml-2 truncate">{domain}</span>
       </div>
-      <div className="zoom-media" data-settle>
+      <div className="zoom-media">
         <img
           src={project.image}
           alt={project.alt}

@@ -10,13 +10,13 @@ export default function CreativeLab() {
     <SmoothScrollProvider>
       <Nav />
       <main>
-        <section id="top" data-enter className="px-4 pb-24 pt-32 md:px-6 md:pt-40">
+        <section id="top" data-enter className="px-4 pb-28 pt-36 md:px-6 md:pb-40 md:pt-48">
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               as="h1"
               label="Creative lab"
               title="Voice, brand, visuals, 3D and video, made for your business"
-              size="text-[clamp(2.25rem,4.2vw,3.5rem)]"
+              size="t-h1"
             >
               Creative work produced with AI tools and finished by hand. Order it on its own, or bundle it into a website
               or app so it launches with assets made for it.
