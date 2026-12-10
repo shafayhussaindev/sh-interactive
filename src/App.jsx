@@ -10,13 +10,13 @@ import NotFound from './pages/NotFound';
 import { SERVICES } from './data/services';
 import { navigate, normalize, useLinkInterception, usePathname } from './lib/router';
 
-const SITE = 'SH // Interactive';
+const SITE = 'SH Interactive';
 
 // path → [page component, document title, meta description]
 const ROUTES = {
   '/': [
     Home,
-    `Web Development Company | Websites, Web Apps, SaaS & AI Services | ${SITE}`,
+    `${SITE} | Web Development Company: Websites, Web Apps, SaaS & AI Services`,
     'SH Interactive builds custom websites, landing pages, web applications, SaaS products, ecommerce stores, POS and booking software, plus AI voiceover, AI video, AI logos and 3D modeling. Pakistan-based, serving clients worldwide.',
   ],
   '/services': [
